@@ -8,6 +8,121 @@
     padding-top: 0.75rem;
 }
 
+.homepage-background {
+    width: 100vw;
+    min-height: 100vh;
+    --cursor-x: 50vw;
+    --cursor-y: 40vh;
+    background: radial-gradient(120% 120% at 50% 0%, #170607 0%, #070708 52%, #030304 100%);
+}
+
+.homepage-ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(44rem circle at 8% 0%, rgba(220, 38, 38, 0.34), transparent 66%),
+        radial-gradient(36rem circle at 92% 16%, rgba(127, 29, 29, 0.32), transparent 72%),
+        radial-gradient(34rem circle at 52% 84%, rgba(239, 68, 68, 0.18), transparent 72%);
+    filter: blur(24px);
+    animation: homepage-glow-drift 18s ease-in-out infinite alternate;
+}
+
+.homepage-cursor-spotlight {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background:
+        radial-gradient(30rem circle at var(--cursor-x) var(--cursor-y), rgba(248, 113, 113, 0.2), transparent 56%),
+        radial-gradient(18rem circle at var(--cursor-x) var(--cursor-y), rgba(239, 68, 68, 0.18), transparent 62%);
+    transition: background 120ms ease-out;
+}
+
+@media (pointer: coarse) {
+    .homepage-cursor-spotlight {
+        display: none;
+    }
+}
+
+.homepage-fire-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.homepage-fireball {
+    position: absolute;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, rgba(254, 242, 242, 0.95), rgba(251, 146, 60, 0.9) 40%, rgba(220, 38, 38, 0.3) 70%, transparent 85%);
+    box-shadow: 0 0 30px rgba(248, 113, 113, 0.65), 0 0 65px rgba(185, 28, 28, 0.35);
+    opacity: 0;
+}
+
+.homepage-fireball-one {
+    top: 18%;
+    left: -8%;
+    animation: homepage-fireball-flight-one 11s linear infinite;
+    animation-delay: -2s;
+}
+
+.homepage-fireball-two {
+    top: 42%;
+    left: -14%;
+    width: 0.8rem;
+    height: 0.8rem;
+    animation: homepage-fireball-flight-two 13s linear infinite;
+    animation-delay: -5s;
+}
+
+.homepage-fireball-three {
+    top: 70%;
+    left: -10%;
+    width: 1.05rem;
+    height: 1.05rem;
+    animation: homepage-fireball-flight-three 15s linear infinite;
+}
+
+.homepage-slash {
+    position: absolute;
+    width: 14rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent, rgba(254, 226, 226, 0.88), rgba(248, 113, 113, 0.84), transparent);
+    filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.65));
+    opacity: 0;
+}
+
+.homepage-slash-one {
+    top: 30%;
+    left: -30%;
+    transform: rotate(-16deg);
+    animation: homepage-slash-flight-one 9.5s ease-in-out infinite;
+}
+
+.homepage-slash-two {
+    top: 74%;
+    left: -28%;
+    width: 10rem;
+    transform: rotate(-8deg);
+    animation: homepage-slash-flight-two 12s ease-in-out infinite;
+    animation-delay: -4.5s;
+}
+
+@keyframes homepage-glow-drift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(0, -1.5rem, 0) scale(1.04);
+    }
+}
+
 .homepage-job-description {
     padding-top: 1rem;
 }
@@ -18,8 +133,9 @@
 }
 
 .homepage-columnar-formatting {
-    padding-left: 3rem;
-    padding-right: 3rem;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
 }
 
 .homepage-resume-skill-list-item {
@@ -29,6 +145,28 @@
 .homepage-experience-list-item {
     margin-top: 1rem;
     margin-bottom: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 0.9rem;
+    padding: 1rem;
+    background: linear-gradient(180deg, rgba(24, 8, 8, 0.86), rgba(12, 6, 6, 0.72));
+    backdrop-filter: blur(8px);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.homepage-experience-list-item:hover,
+.homepage-project-list-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(248, 113, 113, 0.5);
+    box-shadow: 0 16px 36px rgba(127, 29, 29, 0.38);
+}
+
+.homepage-project-list-item {
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 0.9rem;
+    padding: 1rem;
+    background: linear-gradient(180deg, rgba(24, 8, 8, 0.86), rgba(12, 6, 6, 0.72));
+    backdrop-filter: blur(8px);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .homepage-social-media-icon {
@@ -37,23 +175,111 @@
 
 .homepage-link {
   font-weight: 500;
-  color: #f66f51;
+  color: #fb7185;
   text-decoration: inherit;
 }
 .homepage-link:hover {
-  color: #f6b095;
+  color: #fecaca;
 }
 
 .homepage-header-text {
     font-weight: 500;
-    color: #f66f51;
+    color: #fb7185;
     text-decoration: inherit;
 }
 
 .homepage-header-text:hover {
-    color: #f6b095;
+    color: #fecaca;
 }
 
 .homepage-title-text {
     text-align: left;
+}
+
+@keyframes homepage-fireball-flight-one {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.6);
+        opacity: 0;
+    }
+    8%,
+    78% {
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate3d(120vw, -12vh, 0) scale(1.05);
+        opacity: 0;
+    }
+}
+
+@keyframes homepage-fireball-flight-two {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.58);
+        opacity: 0;
+    }
+    12%,
+    82% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translate3d(122vw, -7vh, 0) scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes homepage-fireball-flight-three {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.62);
+        opacity: 0;
+    }
+    10%,
+    72% {
+        opacity: 0.84;
+    }
+    100% {
+        transform: translate3d(118vw, -16vh, 0) scale(1.1);
+        opacity: 0;
+    }
+}
+
+@keyframes homepage-slash-flight-one {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(-16deg);
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.82;
+    }
+    55% {
+        transform: translate3d(144vw, -22vh, 0) rotate(-16deg);
+        opacity: 0;
+    }
+}
+
+@keyframes homepage-slash-flight-two {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(-8deg);
+        opacity: 0;
+    }
+    28% {
+        opacity: 0.74;
+    }
+    58% {
+        transform: translate3d(142vw, -18vh, 0) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .homepage-ambient-glow,
+    .homepage-fireball,
+    .homepage-slash {
+        animation: none;
+    }
+
+    .homepage-cursor-spotlight,
+    .homepage-fire-effects {
+        display: none;
+    }
 }
