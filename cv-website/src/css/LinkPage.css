@@ -1,5 +1,68 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Outfit', sans-serif;
+}
+
+/* ── Background orbs ────────────────────────────────── */
+.linkpage-bg-orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.linkpage-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(64px);
+}
+
+.linkpage-orb-1 {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.28), transparent 70%);
+    top: -140px;
+    left: -80px;
+    animation: linkpage-orb-1 22s ease-in-out infinite alternate;
+}
+
+.linkpage-orb-2 {
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.3), transparent 70%);
+    bottom: -100px;
+    right: -60px;
+    animation: linkpage-orb-2 28s ease-in-out infinite alternate;
+}
+
+.linkpage-orb-3 {
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.2), transparent 70%);
+    top: 38%;
+    right: 8%;
+    animation: linkpage-orb-3 18s ease-in-out infinite alternate;
+}
+
+@keyframes linkpage-orb-1 {
+    from { transform: translate(0, 0)   scale(1); }
+    to   { transform: translate(70px, 90px)  scale(1.12); }
+}
+@keyframes linkpage-orb-2 {
+    from { transform: translate(0, 0)   scale(1); }
+    to   { transform: translate(-80px, -65px) scale(1.18); }
+}
+@keyframes linkpage-orb-3 {
+    from { transform: translate(0, 0)   scale(1); }
+    to   { transform: translate(-45px, 55px) scale(0.88); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .linkpage-orb { animation: none; }
+}
+
 .title-text {
     position: sticky;
 }
