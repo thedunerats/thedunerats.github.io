@@ -4,7 +4,6 @@ import './css/App.css'
 import LinkPage from './pages/LinkPage'
 import GraphicDesignPage from './pages/GraphicDesignPage'
 import ClickSparks from './components/ClickSparks'
-import DragSparks from './components/DragSparks'
 
 function App() {
   return (
@@ -15,7 +14,6 @@ function App() {
           <Route path="graphics" element={<GraphicDesignPage />} />
         </Routes>
         <ClickSparks />
-        <DragSparks />
     </main>
   )
 }
