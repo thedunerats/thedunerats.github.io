@@ -1,0 +1,40 @@
+.click-sparks-root {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.click-sparks-burst {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.click-spark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 5px 1px rgba(251, 146, 60, 0.45);
+    animation: click-spark-fly 0.68s cubic-bezier(0.2, 0.8, 0.35, 1) forwards;
+}
+
+@keyframes click-spark-fly {
+    0% {
+        transform: translate(-50%, -50%) translate(0px, 0px) scale(1);
+        opacity: 1;
+    }
+    65% {
+        opacity: 0.75;
+    }
+    100% {
+        /* extra 24px downward simulates a touch of gravity */
+        transform: translate(-50%, -50%) translate(var(--dx), calc(var(--dy) + 24px)) scale(0);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .click-spark { display: none; }
+}

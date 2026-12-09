@@ -1,20 +1,52 @@
 import '../css/HomePage.css'
+import { type MouseEvent, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import projectPoster from '../assets/insulingo_presentation_image.jpg'
 import ContactForm from '../components/ContactForm'
+import TerminalEasterEgg from '../components/TerminalEasterEgg'
+
+// Update this whenever your availability changes.
+const AVAILABILITY: { status: 'available' | 'open' | 'employed'; label: string } = {
+    status: 'employed',
+    label: 'Currently Employed',
+};
 
 function HomePage() {
-    return <div className="home bg-zinc-900 leading-relaxed text-slate-400 antialiased selection:bg-teal-300 selection:text-teal-900">
-        <div className='pointer-events-none fixed inset-0 z-30 transition duration-300 lg:absolute home-formatting-div'></div>
-        <div className="mx-auto min-h-screen max-w-screen-2xl px-6 py-12 font-sans md:px-12 md:py-16 lg:py-0 homepage-columnar-formatting">
-            <div className='lg:flex lg:justify-between lg:gap-4'>
+    const handlePointerMove = useCallback((event: MouseEvent<HTMLDivElement>) => {
+        if (window.matchMedia('(pointer: coarse)').matches) {
+            return;
+        }
+
+        event.currentTarget.style.setProperty('--cursor-x', `${event.clientX}px`);
+        event.currentTarget.style.setProperty('--cursor-y', `${event.clientY}px`);
+    }, []);
+
+    return <div
+        className="home relative isolate overflow-x-hidden bg-black leading-relaxed text-left text-slate-300 antialiased selection:bg-red-400 selection:text-black homepage-background"
+        onMouseMove={handlePointerMove}
+    >
+        <div aria-hidden="true" className="homepage-ambient-glow"></div>
+        <div aria-hidden="true" className="homepage-fire-effects">
+            <span className="homepage-fireball homepage-fireball-one"></span>
+            <span className="homepage-fireball homepage-fireball-two"></span>
+            <span className="homepage-fireball homepage-fireball-three"></span>
+            <span className="homepage-slash homepage-slash-one"></span>
+            <span className="homepage-slash homepage-slash-two"></span>
+        </div>
+        <div aria-hidden="true" className="homepage-cursor-spotlight"></div>
+        <div className="relative z-10 mx-auto min-h-screen w-full py-12 font-sans md:py-16 xl:py-0 homepage-columnar-formatting">
+            <div className='xl:flex xl:justify-between xl:gap-4'>
                 {/* 2 columnar divs go in here */}
-                <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
+                <header className="xl:sticky xl:top-0 xl:flex xl:max-h-screen xl:w-[48%] xl:flex-col xl:justify-between xl:py-24">
                     <div>
                         <h1 className='text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl homepage-title-text'>Richard Bassin</h1>
                         <h2 className='text-lg font-medium tracking-tight text-slate-200 sm:text-xl homepage-title-text homepage-job-title'>Software Engineer</h2>
+                        <div className='flex items-center gap-2 mt-3 homepage-title-text'>
+                            <span className={`homepage-availability-dot homepage-availability-dot--${AVAILABILITY.status}`} aria-hidden="true" />
+                            <span className='text-xs text-slate-400'>{AVAILABILITY.label}</span>
+                        </div>
                         <p className='max-w-xs leading-normal homepage-title-text homepage-job-description'>I build servers that can scale to the moon and back again. That and other things.</p>
-                        <nav className='nav hidden lg:block mt-16'>
+                        <nav className='nav hidden xl:block mt-16'>
                             <ul className='w-max'>
                                 {/* TODO: SPACE THE LIST ELEMENTS APART FROM ONE ANOTHER */}
                                 <li> 
@@ -85,11 +117,24 @@ function HomePage() {
                                 </svg>
                             </a>
                         </li>
+                        <li className="shrink-0 text-xs homepage-social-media-icon">
+                            <button
+                                className="block homepage-link homepage-terminal-trigger"
+                                onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: '`', ctrlKey: true }))}
+                                aria-label="Open terminal (Ctrl+`)"
+                                title="Terminal (Ctrl+`)"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+                                    <polyline points="4 17 10 11 4 5" />
+                                    <line x1="12" y1="19" x2="20" y2="19" />
+                                </svg>
+                            </button>
+                        </li>
                     </ul>
                 </header>
-                <main id='content' className='pt-24 lg:w-[52%] lg:py-24'>
-                    <section id="about" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="About me">
-                        <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+                <main id='content' className='pt-24 xl:w-[52%] xl:py-24'>
+                    <section id="about" className="mb-16 scroll-mt-16 md:mb-24 xl:mb-28 xl:scroll-mt-24" aria-label="About me">
+                        <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 xl:sr-only xl:relative xl:top-auto xl:mx-auto xl:w-full xl:px-0 xl:py-0 xl:opacity-0">
                             <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">About</h2>
                         </div>
                         {/* CUSTOMIZE THIS TEXT*/}
@@ -100,8 +145,8 @@ function HomePage() {
                             <p className="mb-4">Differ from the others. Drive the creativity train. Do good every day.</p>
                         </div>
                     </section>
-                    <section id="experience" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="Work experience">
-                        <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+                    <section id="experience" className="mb-16 scroll-mt-16 md:mb-24 xl:mb-24 xl:scroll-mt-24" aria-label="Work experience">
+                        <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 xl:sr-only xl:relative xl:top-auto xl:mx-auto xl:w-full xl:px-0 xl:py-0 xl:opacity-0">
                             <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">Experience</h2>
                         </div>
                         <div>
@@ -110,7 +155,39 @@ function HomePage() {
                                     <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50 homepage-experience-list-item">
                                         <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg">
                                         </div>
-                                        <header className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2" aria-label="2023 to Present">August 2023 — Present</header>
+                                        <header className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2" aria-label="2026 to Present">June 2026 — Present</header>
+                                        <div className="z-10 sm:col-span-6">
+                                            <h3 className="font-medium leading-snug text-slate-200">
+                                                <div>
+                                                    <a className="inline-flex items-baseline font-medium leading-tight homepage-link focus-visible:text-teal-300  group/link text-base" href="https://www.airlockdigital.com/" target="_blank" rel="noreferrer noopener" aria-label="Software Engineer at Airlock Digital (opens in a new tab)">
+                                                    <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
+                                                    <span>Software Engineer · <span className="inline-block">Airlock Digital
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none ml-1 translate-y-px" aria-hidden="true">
+                                                            <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"></path>
+                                                        </svg>
+                                                    </span></span>
+                                                    </a>
+                                                </div>
+                                            </h3>
+                                            <ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
+                                                <li className="mr-1.5 mt-2 homepage-resume-skill-list-item">
+                                                    <div className="flex items-center rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium leading-5 text-green-300">Golang</div>
+                                                </li>
+                                                <li className="mr-1.5 mt-2 homepage-resume-skill-list-item">
+                                                    <div className="flex items-center rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium leading-5 text-green-300">MongoDB</div>
+                                                </li>
+                                                <li className="mr-1.5 mt-2 homepage-resume-skill-list-item">
+                                                    <div className="flex items-center rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium leading-5 text-green-300">Angular</div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li className="mb-12">
+                                    <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50 homepage-experience-list-item">
+                                        <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg">
+                                        </div>
+                                        <header className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2" aria-label="August 2023 to January 2026">August 2023 — January 2026</header>
                                         <div className="z-10 sm:col-span-6">
                                             <h3 className="font-medium leading-snug text-slate-200">
                                                 <div>
@@ -262,10 +339,13 @@ function HomePage() {
                             </ol>
                         </div>
                     </section>
-                    <div> {/* PUT A PROJECTS SECTION HERE SHOWCASING THE CAPSTONE */}
+                    <section id="projects" className="border-t border-slate-800/80 pt-10 md:pt-12" aria-label="Projects">
+                        <h2 className="mb-8 text-sm font-bold uppercase tracking-widest text-slate-500">
+                            Projects
+                        </h2>
                         <ul className='group/list'>
                             <li className='mb-12'>
-                                <div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                                <div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50 homepage-project-list-item">
                                     <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"></div>
                                     <div className="z-10 sm:order-2 sm:col-span-6">
                                         <h3 className="inline-flex items-baseline font-medium leading-tight text-slate-200 group/link text-base homepage-header-text"><a className="inline-flex items-baseline font-medium leading-tight homepage-link focus-visible:text-teal-300  group/link text-base" href={projectPoster} target="_blank" rel="noreferrer noopener" aria-label="Build a Spotify Connected App (opens in a new tab)">
@@ -279,7 +359,7 @@ function HomePage() {
                                 </div>
                             </li>
                         </ul>
-                    </div>
+                    </section>
                     {/* TODO: CREATE A SECTION FOR THE CONTACT FORM HERE */}
                     <section id='contact' className='form-div'>
                         <ContactForm />
@@ -287,7 +367,8 @@ function HomePage() {
                 </main>
             </div>
         </div>
-    </div>
+                        <TerminalEasterEgg />
+                    </div>
 }
 
 export default HomePage
