@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import projectPoster from '../assets/insulingo_presentation_image.jpg'
 import ContactForm from '../components/ContactForm'
 import TerminalEasterEgg from '../components/TerminalEasterEgg'
-import ClickSparks from '../components/ClickSparks'
 
 // Update this whenever your availability changes.
 const AVAILABILITY: { status: 'available' | 'open' | 'employed'; label: string } = {
@@ -369,7 +368,6 @@ function HomePage() {
             </div>
         </div>
                         <TerminalEasterEgg />
-                        <ClickSparks />
                     </div>
 }
 

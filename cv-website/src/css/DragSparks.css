@@ -1,0 +1,53 @@
+/* Full-screen SVG canvas for the rubber-band line */
+.drag-sparks-svg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 55;
+    overflow: visible;
+}
+
+/* Container for burst particles */
+.drag-sparks-root {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 55;
+    overflow: hidden;
+}
+
+.drag-sparks-burst {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.drag-spark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 1px rgba(167, 139, 250, 0.4);
+    animation: drag-spark-fly 0.9s cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
+}
+
+@keyframes drag-spark-fly {
+    0% {
+        transform: translate(-50%, -50%) translate(0px, 0px) scale(1);
+        opacity: 1;
+    }
+    55% {
+        opacity: 0.85;
+    }
+    100% {
+        /* extra 28px downward gravity arc */
+        transform: translate(-50%, -50%) translate(var(--dx), calc(var(--dy) + 28px)) scale(0);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drag-spark      { display: none; }
+    .drag-sparks-svg { display: none; }
+}
