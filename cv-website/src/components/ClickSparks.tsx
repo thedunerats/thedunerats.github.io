@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import '../css/ClickSparks.css';
 
 interface Particle {
@@ -34,6 +35,7 @@ function makeBurst(x: number, y: number): Burst {
 
 export default function ClickSparks() {
     const [bursts, setBursts] = useState<Burst[]>([]);
+    const { pathname } = useLocation();
 
     const handleClick = useCallback((e: MouseEvent) => {
         const burst = makeBurst(e.clientX, e.clientY);
@@ -42,9 +44,10 @@ export default function ClickSparks() {
     }, []);
 
     useEffect(() => {
+        if (pathname.startsWith('/fea')) return;
         window.addEventListener('click', handleClick);
         return () => window.removeEventListener('click', handleClick);
-    }, [handleClick]);
+    }, [handleClick, pathname]);
 
     return (
         <div className="click-sparks-root" aria-hidden="true">

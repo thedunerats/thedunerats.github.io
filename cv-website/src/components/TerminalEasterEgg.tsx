@@ -281,13 +281,13 @@ function runCommand(
 
         // ── Navigation ─────────────────────────────────────────
         case 'goto': {
-            if (!arg) return [{ type: 'error', text: 'Usage: goto <home | graphics | links>' }];
-            const routes: Record<string, string> = { home: '/', graphics: '/graphics', links: '/links' };
+            if (!arg) return [{ type: 'error', text: 'Usage: goto <home | graphics | links | lab>' }];
+            const routes: Record<string, string> = { home: '/', graphics: '/graphics', links: '/links', fea: '/fea' };
             if (routes[arg]) {
                 setTimeout(() => { onClose(); navigate(routes[arg]); }, 350);
                 return [{ type: 'output', text: `Navigating to /${arg === 'home' ? '' : arg}...` }];
             }
-            return [{ type: 'error', text: `Unknown page: "${arg}". Options: home, graphics, links` }];
+            return [{ type: 'error', text: `Unknown page: "${arg}". Options: home, graphics, links, fea` }];
         }
         case 'open': {
             if (!arg) return [{ type: 'error', text: 'Usage: open <github | linkedin | instagram>' }];

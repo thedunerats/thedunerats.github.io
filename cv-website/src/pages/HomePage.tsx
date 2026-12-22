@@ -141,7 +141,7 @@ function HomePage() {
                         <div>
                             <p className="mb-4">I'm an engineer passionate about solving problems in order to better the lives of both myself and others.</p>
                             <p className="mb-4">Driven by curiosity and a love for solving problems, I’m a full stack developer who thrives on learning something new every day. From front-end frameworks to back-end architecture, I enjoy diving deep into the full stack and building clean, scalable solutions. The ever-evolving nature of tech keeps me hooked—there’s always a new challenge, a new tool, or a better way to do things. From data pipelines to streamlining your business analytics, companion apps for wearable tech or backend servers for e-commerce platforms -- I do it all.</p>
-                            <p className="mb-4">Outside of coding, you’ll find me exploring new topics, staying active, or geeking out over a good book or podcast.</p>
+                            <p className="mb-4">Outside of coding, you'll find me exploring new topics, staying active, or geeking out over a good book or podcast.</p>
                             <p className="mb-4">Differ from the others. Drive the creativity train. Do good every day.</p>
                         </div>
                     </section>

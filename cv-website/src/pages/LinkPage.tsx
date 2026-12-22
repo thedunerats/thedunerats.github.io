@@ -28,6 +28,11 @@ function LinkPage(){
                     <Link to="/graphics" className="linkpage-link-button">RABTees</Link>
                 </div>
             </li>
+            <li className='linkpage-list-link'>
+                <div className="linkpage-link-container">
+                    <Link to="/fea" className="linkpage-link-button">Engineering Lab</Link>
+                </div>
+            </li>
         </ul>
         </div>
     </div>

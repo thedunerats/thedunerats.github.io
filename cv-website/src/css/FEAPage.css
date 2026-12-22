@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: 'Outfit', sans-serif;
+}
+
+/* ── Page shell ───────────────────────────────────────────────────────────── */
+.fea-page {
+    position: fixed;
+    inset: 0;
+    background: #020b16;
+    color: #cbd5e1;
+    overflow: hidden;
+}
+
+/* ── Ambient orbs ─────────────────────────────────────────────────────────── */
+.fea-bg-orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.fea-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+}
+
+.fea-orb-1 {
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.22), transparent 70%);
+    top: -180px; left: -100px;
+    animation: fea-orb-1 24s ease-in-out infinite alternate;
+}
+
+.fea-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.2), transparent 70%);
+    bottom: -120px; right: -80px;
+    animation: fea-orb-2 30s ease-in-out infinite alternate;
+}
+
+.fea-orb-3 {
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.16), transparent 70%);
+    top: 40%; left: 35%;
+    animation: fea-orb-3 20s ease-in-out infinite alternate;
+}
+
+@keyframes fea-orb-1 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(60px, 90px) scale(1.1); }
+}
+@keyframes fea-orb-2 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-70px, -60px) scale(1.15); }
+}
+@keyframes fea-orb-3 {
+    from { transform: translate(0, 0) scale(1); opacity: 0.7; }
+    to   { transform: translate(50px, -40px) scale(1.1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fea-orb { animation: none; }
+}
+
+/* ── Layout ───────────────────────────────────────────────────────────────── */
+.fea-layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ── 3-D viewport ─────────────────────────────────────────────────────────── */
+.fea-canvas-wrap {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+}
+
+.fea-canvas-wrap canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ── Colour-scale overlay ─────────────────────────────────────────────────── */
+.fea-colorscale {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+}
+
+.fea-cs-bar {
+    width: 18px;
+    height: 180px;
+    border-radius: 3px;
+    background: linear-gradient(to bottom,
+        #ef4444,
+        #eab308,
+        #22c55e,
+        #22d3ee,
+        #3b82f6);
+}
+
+.fea-cs-val {
+    font-size: 0.65rem;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+/* ── Solving badge ────────────────────────────────────────────────────────── */
+.fea-solving-badge {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(14, 165, 233, 0.15);
+    border: 1px solid rgba(14, 165, 233, 0.4);
+    color: #38bdf8;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+    animation: fea-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes fea-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
+}
+
+/* ── Controls sidebar ─────────────────────────────────────────────────────── */
+.fea-controls {
+    width: 300px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    padding: 1.25rem 1rem 2rem;
+    background: rgba(2, 11, 22, 0.88);
+    border-left: 1px solid rgba(14, 165, 233, 0.12);
+    backdrop-filter: blur(8px);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(14, 165, 233, 0.2) transparent;
+}
+
+.fea-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 2px;
+    letter-spacing: -0.02em;
+}
+
+.fea-subtitle {
+    font-size: 0.65rem;
+    color: #475569;
+    margin-bottom: 1.25rem;
+    line-height: 1.4;
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────── */
+.fea-section {
+    margin-bottom: 1.1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid rgba(14, 165, 233, 0.08);
+}
+
+.fea-section-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #0ea5e9;
+    margin-bottom: 0.6rem;
+}
+
+/* ── Slider rows ──────────────────────────────────────────────────────────── */
+.fea-slider-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 48px;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0.4rem;
+    cursor: pointer;
+}
+
+.fea-slider-label {
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.fea-slider-val {
+    font-size: 0.72rem;
+    color: #e2e8f0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.fea-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(14, 165, 233, 0.25);
+    outline: none;
+    cursor: pointer;
+}
+
+.fea-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #0ea5e9;
+    cursor: pointer;
+    border: none;
+}
+
+.fea-slider::-moz-range-thumb {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #0ea5e9;
+    cursor: pointer;
+    border: none;
+}
+
+/* ── Radio buttons ────────────────────────────────────────────────────────── */
+.fea-radio-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.fea-radio-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    color: #64748b;
+    border: 1px solid rgba(14, 165, 233, 0.15);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.fea-radio-btn input { display: none; }
+
+.fea-radio-btn.active,
+.fea-radio-btn:hover {
+    color: #38bdf8;
+    border-color: rgba(14, 165, 233, 0.5);
+    background: rgba(14, 165, 233, 0.08);
+}
+
+/* ── Select ───────────────────────────────────────────────────────────────── */
+.fea-select {
+    width: 100%;
+    background: rgba(14, 165, 233, 0.07);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    color: #cbd5e1;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+}
+
+.fea-select:focus {
+    border-color: rgba(14, 165, 233, 0.5);
+}
+
+/* ── Run button ───────────────────────────────────────────────────────────── */
+.fea-run-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+    margin-bottom: 1rem;
+}
+
+.fea-run-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.fea-run-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Results ──────────────────────────────────────────────────────────────── */
+.fea-results { border-bottom: none; margin-bottom: 0; }
+
+.fea-result-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.fea-result-val {
+    color: #34d399;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.fea-analytic-label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #475569;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.fea-result-row.fea-analytic .fea-result-val { color: #94a3b8; }
+
+.fea-result-row.fea-analytic .fea-result-val { color: #94a3b8; }
+
+/* ── Pick mode ────────────────────────────────────────────────────────────── */
+.fea-canvas-wrap.pick-mode { cursor: crosshair; }
+
+.fea-pick-hint {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(249, 115, 22, 0.15);
+    border: 1px solid rgba(249, 115, 22, 0.4);
+    color: #fb923c;
+    font-size: 0.72rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* ── Face picker button ───────────────────────────────────────────────────── */
+.fea-pick-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-family: inherit;
+    color: #64748b;
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.fea-pick-btn:hover, .fea-pick-btn.active {
+    color: #fb923c;
+    border-color: rgba(249, 115, 22, 0.5);
+    background: rgba(249, 115, 22, 0.08);
+}
+
+/* ── Misc helpers ─────────────────────────────────────────────────────────── */
+.fea-label {
+    display: block;
+    font-size: 0.65rem;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.fea-badge {
+    font-size: 0.6rem;
+    margin-left: 4px;
+}
+
+.fea-badge-blue   { color: #3b82f6; }
+.fea-badge-orange { color: #f97316; }
+
+.fea-select-sm { margin-bottom: 0; }
+
+.fea-row-gap {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+/* ── Responsive: stack on small screens ──────────────────────────────────── */
+@media (max-width: 700px) {
+    .fea-layout    { flex-direction: column; }
+    .fea-canvas-wrap { height: 55vh; }
+    .fea-controls  { width: 100%; height: 45vh; border-left: none;
+                     border-top: 1px solid rgba(14,165,233,0.12); }
+}
